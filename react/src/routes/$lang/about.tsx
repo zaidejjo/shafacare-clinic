@@ -6,31 +6,45 @@ import { site } from "@/lib/site-config";
 export const Route = createFileRoute("/$lang/about")({
   head: ({ params }) => ({
     meta: [
-      { title: params.lang === "ar" ? "عن عيادة شفا الطبية — مهمتنا وفريقنا في عمّان" : "About Shafa Care Clinic — Our Mission, Values & Team in Amman" },
+      {
+        title:
+          params.lang === "ar"
+            ? "عن عيادة شفا الطبية — مهمتنا وفريقنا في عمّان"
+            : "About Shafa Care Clinic — Our Mission, Values & Team in Amman",
+      },
       {
         name: "description",
-        content: params.lang === "ar"
-          ? "تعرّف على عيادة شفا الطبية في عمّان — مهمتنا وقيمنا في الرحمة والتميز، وفريقنا الطبي بقيادة الدكتور فراس عجو."
-          : "Learn about Shafa Care Clinic in Amman, Jordan — our mission, values of compassion and excellence, and the expert medical team led by Dr. Firas Ajo.",
+        content:
+          params.lang === "ar"
+            ? "تعرّف على عيادة شفا الطبية في عمّان — مهمتنا وقيمنا في الرحمة والتميز، وفريقنا الطبي بقيادة الدكتور فراس علي."
+            : "Learn about Shafa Care Clinic in Amman, Jordan — our mission, values of compassion and excellence, and the expert medical team led by Dr. Firas Ali.",
       },
       { name: "robots", content: "index, follow" },
       {
         property: "og:title",
-        content: params.lang === "ar" ? "عن عيادة شفا الطبية" : "About Shafa Care Clinic — Our Mission, Values & Team",
+        content:
+          params.lang === "ar"
+            ? "عن عيادة شفا الطبية"
+            : "About Shafa Care Clinic — Our Mission, Values & Team",
       },
       {
         property: "og:description",
-        content: params.lang === "ar"
-          ? "عيادة شفا الطبية في عمّان: رعاية صحية بقيادة الدكتور فراس عجو. اكتشف مهمتنا وقيمنا."
-          : "Shafa Care Clinic in Amman: compassionate care led by Dr. Firas Ajo. Discover our mission and values.",
+        content:
+          params.lang === "ar"
+            ? "عيادة شفا الطبية في عمّان: رعاية صحية بقيادة الدكتور فراس علي. اكتشف مهمتنا وقيمنا."
+            : "Shafa Care Clinic in Amman: compassionate care led by Dr. Firas Ali. Discover our mission and values.",
       },
       { property: "og:url", content: `${site.url}/${params.lang}/about` },
-      { name: "twitter:title", content: params.lang === "ar" ? "عن عيادة شفا الطبية" : "About Shafa Care Clinic" },
+      {
+        name: "twitter:title",
+        content: params.lang === "ar" ? "عن عيادة شفا الطبية" : "About Shafa Care Clinic",
+      },
       {
         name: "twitter:description",
-        content: params.lang === "ar"
-          ? "مهمتنا وقيمنا وفريقنا الطبي في عيادة شفا"
-          : "Shafa Care Clinic in Amman: compassionate care led by Dr. Firas Ajo.",
+        content:
+          params.lang === "ar"
+            ? "مهمتنا وقيمنا وفريقنا الطبي في عيادة شفا"
+            : "Shafa Care Clinic in Amman: compassionate care led by Dr. Firas Ali.",
       },
     ],
     links: [
@@ -43,7 +57,12 @@ export const Route = createFileRoute("/$lang/about")({
   component: AboutPage,
 });
 
-const valueIcons = { compassion: HeartHandshake, excellence: Award, community: Users, innovation: Sparkles } as const;
+const valueIcons = {
+  compassion: HeartHandshake,
+  excellence: Award,
+  community: Users,
+  innovation: Sparkles,
+} as const;
 
 function AboutPage() {
   const { t } = useI18n();

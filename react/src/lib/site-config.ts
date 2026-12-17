@@ -1,5 +1,9 @@
 export const SITE_URL = process.env.SITE_URL || "https://shafacare-clinic.pages.dev";
 
+// Formspree form endpoint — set VITE_FORMSPREE_ENDPOINT in your environment
+// to receive form submissions by email. Without it, only WhatsApp opens on submit.
+export const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || "";
+
 export const site = {
   url: SITE_URL,
   name: "Shafa Care",

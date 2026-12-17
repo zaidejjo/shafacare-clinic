@@ -2,10 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Stethoscope,
   Baby,
-  Smile,
-  HeartPulse,
-  Microscope,
-  ShieldCheck,
+  Sparkles,
+  UserRoundStethoscope,
   Clock,
   MapPin,
   Phone,
@@ -21,28 +19,48 @@ import { site } from "@/lib/site-config";
 export const Route = createFileRoute("/$lang/")({
   head: ({ params }) => ({
     meta: [
-      { title: params.lang === "ar" ? "عيادة شفا الطبية — رعاية صحية عائلية في عمّان" : "Shafa Care Clinic — Compassionate Family Healthcare in Amman, Jordan" },
+      {
+        title:
+          params.lang === "ar"
+            ? "عيادة شفا الطبية — رعاية صحية عائلية في عمّان"
+            : "Shafa Care Clinic — Compassionate Family Healthcare in Amman, Jordan",
+      },
       {
         name: "description",
-        content: params.lang === "ar"
-          ? "عيادة شفا الطبية تقدّم خدمات الطب العام وطب الأطفال وطب الأسنان وأمراض القلب في عمّان. احجز موعدك اليوم — رعاية صحية شاملة لعائلتك."
-          : "Shafa Care Clinic offers expert general medicine, pediatrics, dental, cardiology, and wellness services in Amman. Book your appointment today — compassionate care for your whole family.",
+        content:
+          params.lang === "ar"
+            ? "عيادة شفا الطبية تقدّم خدمات الطب العام وطب الأطفال وطب الأسنان وأمراض القلب في عمّان. احجز موعدك اليوم — رعاية صحية شاملة لعائلتك."
+            : "Shafa Care Clinic offers expert general medicine, pediatrics, cardiology, and wellness services in Amman. Book your appointment today — compassionate care for your whole family.",
       },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: params.lang === "ar" ? "عيادة شفا الطبية — رعاية صحية عائلية في عمّان" : "Shafa Care Clinic — Compassionate Family Healthcare in Amman" },
+      {
+        property: "og:title",
+        content:
+          params.lang === "ar"
+            ? "عيادة شفا الطبية — رعاية صحية عائلية في عمّان"
+            : "Shafa Care Clinic — Compassionate Family Healthcare in Amman",
+      },
       {
         property: "og:description",
-        content: params.lang === "ar"
-          ? "طب عام، أطفال، أسنان، قلب، مختبر. عيادة شفا في عمّان — رعاية صحية شاملة لعائلتك."
-          : "Expert family medicine, pediatrics, dental care, cardiology, and wellness services in Amman, Jordan. Trusted by 30k+ patients. Book today.",
+        content:
+          params.lang === "ar"
+            ? "طب عام، أطفال، أسنان، قلب، مختبر. عيادة شفا في عمّان — رعاية صحية شاملة لعائلتك."
+            : "Expert family medicine, pediatrics, cardiology, and wellness services in Amman, Jordan. Trusted by 30k+ patients. Book today.",
       },
       { property: "og:url", content: `${site.url}/${params.lang}` },
-      { name: "twitter:title", content: params.lang === "ar" ? "عيادة شفا الطبية" : "Shafa Care Clinic — Compassionate Family Healthcare" },
+      {
+        name: "twitter:title",
+        content:
+          params.lang === "ar"
+            ? "عيادة شفا الطبية"
+            : "Shafa Care Clinic — Compassionate Family Healthcare",
+      },
       {
         name: "twitter:description",
-        content: params.lang === "ar"
-          ? "رعاية صحية شاملة لعائلتك في عمّان"
-          : "Expert family medicine, pediatrics, dental care, cardiology, and wellness services in Amman, Jordan.",
+        content:
+          params.lang === "ar"
+            ? "رعاية صحية شاملة لعائلتك في عمّان"
+            : "Expert family medicine, pediatrics, cardiology, and wellness services in Amman, Jordan.",
       },
     ],
     links: [
@@ -57,8 +75,8 @@ export const Route = createFileRoute("/$lang/")({
 
 function Index() {
   const { t } = useI18n();
-  const serviceIcons = [Stethoscope, Baby, Smile, HeartPulse, Microscope, ShieldCheck] as const;
-  const serviceKeys = ["general", "pediatrics", "dental", "cardio", "lab", "wellness"] as const;
+  const serviceIcons = [Stethoscope, Baby, Sparkles] as const;
+  const serviceKeys = ["general", "pediatrics", "aesthetics"] as const;
 
   const { lang } = useI18n();
 
@@ -69,7 +87,7 @@ function Index() {
     name: site.fullName,
     alternateName: "Shafa Care",
     description:
-      "Shafa Care is a modern family clinic offering general medicine, pediatrics, dental care, cardiology, lab diagnostics, wellness services, mental health support, and physiotherapy in Amman, Jordan.",
+      "Shafa Care is a modern family clinic offering general medicine, pediatrics, cardiology, lab diagnostics, wellness services, mental health support, and physiotherapy in Amman, Jordan.",
     url: site.url,
     telephone: site.phone,
     email: site.email,
@@ -81,8 +99,12 @@ function Index() {
       addressCountry: "JO",
     },
     openingHoursSpecification: [
-      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "16:00" },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        opens: "08:00",
+        closes: "12:00",
+      },
     ],
     priceRange: "$$",
     aggregateRating: {
@@ -94,7 +116,6 @@ function Index() {
     medicalSpecialty: [
       "GeneralPractice",
       "Pediatrics",
-      "Dentistry",
       "Cardiology",
       "Diagnostic",
       "PreventiveMedicine",
@@ -103,33 +124,80 @@ function Index() {
     ],
     founder: {
       "@type": "Person",
-      name: "Dr. Firas Ajo",
+      name: "Dr. Firas Ali",
       jobTitle: "Founder & Medical Director",
     },
     employee: [
-      { "@type": "Person", name: "Dr. Firas Ajo", jobTitle: "Founder & Medical Director" },
+      { "@type": "Person", name: "Dr. Firas Ali", jobTitle: "Founder & Medical Director" },
       { "@type": "Person", name: "Dr. Layla Mansour", jobTitle: "Pediatrician" },
       { "@type": "Person", name: "Dr. Omar Haddad", jobTitle: "Cardiologist" },
-      { "@type": "Person", name: "Dr. Rana Al-Salem", jobTitle: "Dentist" },
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Medical Services",
       itemListElement: [
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "General Medicine", description: "Comprehensive primary care — annual physicals, chronic care, and acute treatment." } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Pediatrics", description: "Gentle, kid-friendly care from newborn check-ups through adolescence." } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Dental Care", description: "Cleanings, cosmetic treatments, and orthodontics in a calming space." } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Cardiology", description: "Heart health screenings, ECGs, and specialist consultations." } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Lab & Diagnostics", description: "On-site laboratory with fast, accurate results you can trust." } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Wellness & Vaccines", description: "Immunizations, nutrition guidance, and preventive wellness plans." } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mental Health", description: "Confidential counseling and support by licensed clinicians." } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Physiotherapy", description: "Rehabilitation and mobility programs by certified therapists." } },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "General Medicine",
+            description:
+              "Comprehensive primary care — annual physicals, chronic care, and acute treatment.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Pediatrics",
+            description: "Gentle, kid-friendly care from newborn check-ups through adolescence.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Cardiology",
+            description: "Heart health screenings, ECGs, and specialist consultations.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Lab & Diagnostics",
+            description: "On-site laboratory with fast, accurate results you can trust.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Wellness & Vaccines",
+            description: "Immunizations, nutrition guidance, and preventive wellness plans.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Mental Health",
+            description: "Confidential counseling and support by licensed clinicians.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Physiotherapy",
+            description: "Rehabilitation and mobility programs by certified therapists.",
+          },
+        },
       ],
     },
     makesOffer: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "General Medicine" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Pediatrics" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Dental Care" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Cardiology" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Lab & Diagnostics" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Wellness & Vaccines" } },
@@ -148,18 +216,14 @@ function Index() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,oklch(0.42_0.15_25/0.15),transparent_60%)]" />
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,oklch(0.42_0.15_25/0.15),transparent_60%)]"
+        />
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-10 md:grid-cols-2 md:py-8">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand">
-              <ShieldCheck className="h-3.5 w-3.5" /> {t.hero.badge}
-            </span>
-            <h1 className="mt-5 text-4xl font-bold leading-tight md:text-6xl">
-              {t.hero.title}
-            </h1>
-            <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-              {t.hero.subtitle}
-            </p>
+            <h1 className="mt-5 text-4xl font-bold leading-tight md:text-6xl">{t.hero.title}</h1>
+            <p className="mt-5 max-w-lg text-lg text-muted-foreground">{t.hero.subtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={site.whatsapp}
@@ -178,15 +242,15 @@ function Index() {
             </div>
             <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-border/60 pt-6">
               <div>
-                <dt className="text-2xl font-bold text-brand">15+</dt>
+                <dt className="text-2xl font-bold text-brand">7+</dt>
                 <dd className="text-xs text-muted-foreground">{t.hero.stat1}</dd>
               </div>
               <div>
-                <dt className="text-2xl font-bold text-brand">30k+</dt>
+                <dt className="text-2xl font-bold text-brand">10k+</dt>
                 <dd className="text-xs text-muted-foreground">{t.hero.stat2}</dd>
               </div>
               <div>
-                <dt className="text-2xl font-bold text-brand">4.9★</dt>
+                <dt className="text-2xl font-bold text-brand">4.8★</dt>
                 <dd className="text-xs text-muted-foreground">{t.hero.stat3}</dd>
               </div>
             </dl>
@@ -219,18 +283,18 @@ function Index() {
       <section className="bg-brand-soft/30 py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold md:text-4xl">{t.services.title}</h2>
-            <p className="mt-4 text-muted-foreground">{t.services.subtitle}</p>
+            <h2 className="text-center text-3xl font-bold md:text-4xl">{t.services.title}</h2>
+            <p className="mt-4 text-center text-muted-foreground">{t.services.subtitle}</p>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 justify-center items-center md:grid-cols-2 lg:grid-cols-3 max-w-[900px] mx-auto">
             {serviceKeys.map((key, i) => {
               const Icon = serviceIcons[i];
               const s = t.services.items[key];
-              const slug = key === "general" ? "general-medicine" : key === "dental" ? "dental-care" : key === "cardio" ? "cardiology" : key === "lab" ? "lab-diagnostics" : key === "wellness" ? "wellness-vaccines" : key;
+              const slug = key === "general" ? "general-medicine" : key;
               return (
                 <Link
                   key={key}
-                  to={`/${lang}/services/${slug}`}
+                  to={`/${lang}/services/${slug}` as string}
                   className="group rounded-2xl border border-border/60 bg-card p-6 transition hover:-translate-y-1 hover:shadow-lg"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand transition group-hover:bg-brand group-hover:text-brand-foreground">
@@ -244,7 +308,7 @@ function Index() {
           </div>
           <div className="mt-10 text-center">
             <Link
-              to={`/${lang}/services`}
+              to={`/${lang}/services` as string}
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-secondary"
             >
               {t.actions.explore}
@@ -257,18 +321,17 @@ function Index() {
       <section className="py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold md:text-4xl">{t.doctors.title}</h2>
-            <p className="mt-4 text-muted-foreground">{t.doctors.subtitle}</p>
+            <h2 className="text-center text-3xl font-bold md:text-4xl">{t.doctors.title}</h2>
+            <p className="mt-4 text-center text-muted-foreground">{t.doctors.subtitle}</p>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 flex flex-wrap justify-center gap-6 sm:max-w-[900px] mx-auto">
             {t.doctors.list.map((d) => (
-              <div key={d.name} className="rounded-2xl border border-border/60 bg-card p-6 text-center">
-                <div
-                  className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-brand to-accent-warm/70 text-2xl font-bold text-brand-foreground"
-                  role="img"
-                  aria-label={`${d.name} — ${d.role} at Shafa Care Clinic`}
-                >
-                  {d.name.slice(-3, -2) || d.name[0]}
+              <div
+                key={d.name}
+                className="rounded-2xl border border-border/60 bg-card p-6 text-center min-h-[11rem] w-[260px]"
+              >
+                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-brand to-accent-warm/70">
+                  <UserRoundStethoscope className="h-10 w-10 text-brand-foreground" />
                 </div>
                 <h3 className="mt-4 font-semibold">{d.name}</h3>
                 <p className="mt-1 text-sm text-brand">{d.role}</p>
@@ -282,19 +345,22 @@ function Index() {
       <section className="bg-brand-soft/30 py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold md:text-4xl">{t.testimonials.title}</h2>
-            <p className="mt-4 text-muted-foreground">{t.testimonials.subtitle}</p>
+            <h2 className="text-center text-3xl font-bold md:text-4xl">{t.testimonials.title}</h2>
+            <p className="mt-4 text-center text-muted-foreground">{t.testimonials.subtitle}</p>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 justify-center items-center sm:grid-cols-2 lg:grid-cols-3 max-w-[960px] mx-auto">
             {t.testimonials.list.map((tst) => (
-              <div key={tst.name} className="rounded-3xl border border-border/60 bg-card p-6 shadow-sm">
-                <div className="flex gap-1 text-accent-warm">
+              <div
+                key={tst.name}
+                className="rounded-3xl border border-border/60 bg-card p-6 shadow-sm text-center"
+              >
+                <div className="flex gap-1 justify-center text-accent-warm">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4" fill="currentColor" />
+                    <Star key={i} className="h-4 w-4 fill-current" />
                   ))}
                 </div>
                 <p className="mt-4 text-sm leading-relaxed">"{tst.quote}"</p>
-                <div className="mt-6">
+                <div className="mt-6 flex items-center justify-center gap-1">
                   <p className="text-sm font-semibold">{tst.name}</p>
                   <p className="text-xs text-muted-foreground">{tst.role}</p>
                 </div>
@@ -320,7 +386,10 @@ function Index() {
       <section className="pb-24">
         <div className="mx-auto max-w-5xl px-6">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand via-brand to-[oklch(0.30_0.14_25)] px-8 py-14 text-center text-brand-foreground shadow-2xl">
-            <div aria-hidden className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,white,transparent_40%)]" />
+            <div
+              aria-hidden
+              className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,white,transparent_40%)]"
+            />
             <h2 className="relative text-3xl font-bold md:text-4xl">{t.actions.book}</h2>
             <p className="relative mx-auto mt-3 max-w-xl opacity-90">{t.hero.subtitle}</p>
             <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
