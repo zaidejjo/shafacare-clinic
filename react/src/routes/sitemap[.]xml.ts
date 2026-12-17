@@ -19,7 +19,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/services", changefreq: "weekly", priority: "0.9" },
           { path: "/services/general-medicine", changefreq: "monthly", priority: "0.7" },
           { path: "/services/pediatrics", changefreq: "monthly", priority: "0.7" },
-          { path: "/services/dental-care", changefreq: "monthly", priority: "0.7" },
           { path: "/services/cardiology", changefreq: "monthly", priority: "0.7" },
           { path: "/services/lab-diagnostics", changefreq: "monthly", priority: "0.7" },
           { path: "/services/wellness-vaccines", changefreq: "monthly", priority: "0.7" },

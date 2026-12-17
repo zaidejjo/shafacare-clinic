@@ -10,6 +10,7 @@ const en = {
     home: "Home",
     about: "About",
     services: "Services",
+    products: "Products",
     doctors: "Doctors",
     contact: "Contact",
   },
@@ -45,9 +46,9 @@ const en = {
         title: "Pediatrics",
         desc: "Gentle, kid-friendly care from newborn check-ups through adolescence.",
       },
-      dental: {
-        title: "Dental Care",
-        desc: "Cleanings, cosmetic treatments, and orthodontics in a calming space.",
+      aesthetics: {
+        title: "Aesthetics",
+        desc: "Advanced non-surgical aesthetics, skin boosters, and hair therapy for beauty and confidence.",
       },
       cardio: {
         title: "Cardiology",
@@ -186,6 +187,7 @@ const ar: Dict = {
     home: "الرئيسية",
     about: "من نحن",
     services: "الخدمات",
+    products: "المنتجات",
     doctors: "الكادر الطبي",
     contact: "اتصل بنا",
   },
@@ -218,7 +220,10 @@ const ar: Dict = {
         desc: "رعاية أولية شاملة — فحوصات سنوية ومتابعة الأمراض المزمنة والحالات الطارئة.",
       },
       pediatrics: { title: "طب الأطفال", desc: "رعاية لطيفة وودّية من الرضّع حتى المراهقين." },
-      dental: { title: "طب الأسنان", desc: "تنظيف وتجميل وتقويم في بيئة مريحة." },
+      aesthetics: {
+        title: "التجميل",
+        desc: "التجميل غير الجراحي المتقدم، ومنشطات البشرة، وعلاج الشعر للجمال والثقة.",
+      },
       cardio: { title: "أمراض القلب", desc: "فحوصات القلب وتخطيط القلب واستشارات الاختصاصيين." },
       lab: { title: "المختبر والتشخيص", desc: "مختبر داخلي بنتائج سريعة ودقيقة." },
       wellness: { title: "الصحة واللقاحات", desc: "تطعيمات وإرشاد غذائي وخطط وقاية." },

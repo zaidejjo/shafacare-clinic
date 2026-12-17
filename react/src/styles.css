@@ -9,7 +9,7 @@
 
 /* Vazirmatn — Arabic text only */
 html[lang="ar"] {
-  font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif;
+  font-family: "Vazirmatn", "Tahoma", "Arial", sans-serif;
 }
 
 html[lang="ar"] h1,
@@ -17,7 +17,19 @@ html[lang="ar"] h2,
 html[lang="ar"] h3,
 html[lang="ar"] h4,
 html[lang="ar"] h5 {
-  font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif;
+  font-family: "Vazirmatn", "Tahoma", "Arial", sans-serif;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] h5 {
+  text-align: center !important;
+}
+
+html[dir="rtl"] section p {
+  text-align: center !important;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -88,19 +100,19 @@ html[lang="ar"] h5 {
 :root {
   --radius: 0.875rem;
   --background: oklch(0.985 0.006 30);
-  --foreground: oklch(0.20 0.03 25);
+  --foreground: oklch(0.2 0.03 25);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.20 0.03 25);
+  --card-foreground: oklch(0.2 0.03 25);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.20 0.03 25);
+  --popover-foreground: oklch(0.2 0.03 25);
   --primary: oklch(0.42 0.15 25);
   --primary-foreground: oklch(0.985 0.006 30);
   --secondary: oklch(0.96 0.02 25);
-  --secondary-foreground: oklch(0.30 0.08 25);
+  --secondary-foreground: oklch(0.3 0.08 25);
   --muted: oklch(0.96 0.012 25);
   --muted-foreground: oklch(0.48 0.02 25);
   --accent: oklch(0.92 0.04 25);
-  --accent-foreground: oklch(0.30 0.08 25);
+  --accent-foreground: oklch(0.3 0.08 25);
   --brand: oklch(0.42 0.15 25);
   --brand-foreground: oklch(0.985 0.006 30);
   --brand-soft: oklch(0.95 0.03 25);
@@ -175,7 +187,11 @@ html[lang="ar"] h5 {
     font-family: var(--font-sans);
   }
 
-  h1, h2, h3, h4, h5 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }

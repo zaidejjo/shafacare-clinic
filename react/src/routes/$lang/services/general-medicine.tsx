@@ -9,24 +9,49 @@ const serviceKey = "general";
 export const Route = createFileRoute("/$lang/services/general-medicine")({
   head: ({ params }) => ({
     meta: [
-      { title: params.lang === "ar" ? "الطب العام في عمّان — عيادة شفا الطبية" : "General Medicine in Amman — Shafa Care Clinic" },
+      {
+        title:
+          params.lang === "ar"
+            ? "الطب العام في عمّان — عيادة شفا الطبية"
+            : "General Medicine in Amman — Shafa Care Clinic",
+      },
       {
         name: "description",
-        content: params.lang === "ar"
-          ? "عيادة شفا الطبية تقدّم خدمات الطب العام في عمّان — فحوصات سنوية ورعاية الأمراض المزمنة والحالات الحادة."
-          : "Shafa Care Clinic provides expert general medicine services in Amman — annual physicals, chronic disease management, and acute care for the whole family.",
+        content:
+          params.lang === "ar"
+            ? "عيادة شفا الطبية تقدّم خدمات الطب العام في عمّان — فحوصات سنوية ورعاية الأمراض المزمنة والحالات الحادة."
+            : "Shafa Care Clinic provides expert general medicine services in Amman — annual physicals, chronic disease management, and acute care for the whole family.",
       },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: params.lang === "ar" ? "الطب العام — عيادة شفا الطبية عمّان" : "General Medicine — Shafa Care Clinic Amman" },
+      {
+        property: "og:title",
+        content:
+          params.lang === "ar"
+            ? "الطب العام — عيادة شفا الطبية عمّان"
+            : "General Medicine — Shafa Care Clinic Amman",
+      },
       {
         property: "og:description",
-        content: params.lang === "ar"
-          ? "رعاية أولية شاملة في عمّان: فحوصات سنوية ورعاية الأمراض المزمنة والحالات الحادة في عيادة شفا."
-          : "Comprehensive primary care in Amman: annual physicals, chronic care, and acute treatment at Shafa Care Clinic.",
+        content:
+          params.lang === "ar"
+            ? "رعاية أولية شاملة في عمّان: فحوصات سنوية ورعاية الأمراض المزمنة والحالات الحادة في عيادة شفا."
+            : "Comprehensive primary care in Amman: annual physicals, chronic care, and acute treatment at Shafa Care Clinic.",
       },
       { property: "og:url", content: `${site.url}/${params.lang}/services/${slug}` },
-      { name: "twitter:title", content: params.lang === "ar" ? "الطب العام — عيادة شفا الطبية" : "General Medicine — Shafa Care Clinic" },
-      { name: "twitter:description", content: params.lang === "ar" ? "رعاية أولية شاملة في عمّان" : "Comprehensive primary care in Amman at Shafa Care Clinic." },
+      {
+        name: "twitter:title",
+        content:
+          params.lang === "ar"
+            ? "الطب العام — عيادة شفا الطبية"
+            : "General Medicine — Shafa Care Clinic",
+      },
+      {
+        name: "twitter:description",
+        content:
+          params.lang === "ar"
+            ? "رعاية أولية شاملة في عمّان"
+            : "Comprehensive primary care in Amman at Shafa Care Clinic.",
+      },
     ],
     links: [
       { rel: "canonical", href: `${site.url}/${params.lang}/services/${slug}` },
@@ -57,15 +82,18 @@ function ServicePage() {
         <div className="rounded-3xl border border-border/60 bg-card p-8 md:p-12">
           <h2 className="text-2xl font-bold">Comprehensive Primary Care</h2>
           <p className="mt-4 text-muted-foreground leading-relaxed">
-            Our general medicine department provides thorough primary care for patients of all ages. From routine
-            annual check-ups and preventive screenings to managing chronic conditions like diabetes, hypertension,
-            and asthma — our team ensures you receive coordinated, evidence-based care. We also treat acute illnesses
-            such as infections, minor injuries, and flu, with same-week appointments available.
+            Our general medicine department provides thorough primary care for patients of all ages.
+            From routine annual check-ups and preventive screenings to managing chronic conditions
+            like diabetes, hypertension, and asthma — our team ensures you receive coordinated,
+            evidence-based care. We also treat acute illnesses such as infections, minor injuries,
+            and flu, with same-week appointments available.
           </p>
           <h3 className="mt-8 text-xl font-semibold">What We Offer</h3>
           <ul className="mt-4 space-y-2 text-muted-foreground">
             <li className="flex items-start gap-2">• Annual physical exams & health screenings</li>
-            <li className="flex items-start gap-2">• Chronic disease management (diabetes, hypertension, asthma)</li>
+            <li className="flex items-start gap-2">
+              • Chronic disease management (diabetes, hypertension, asthma)
+            </li>
             <li className="flex items-start gap-2">• Acute illness & infection treatment</li>
             <li className="flex items-start gap-2">• Preventive care & lifestyle counseling</li>
             <li className="flex items-start gap-2">• Minor injury care</li>
@@ -75,7 +103,7 @@ function ServicePage() {
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
-            to={`/${lang}/contact`}
+            to={`/${lang}/contact` as string}
             className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground hover:opacity-90"
           >
             <Phone className="h-4 w-4" /> {t.actions.book}
@@ -89,7 +117,7 @@ function ServicePage() {
             <MessageCircle className="h-4 w-4" /> {t.actions.whatsapp}
           </a>
           <Link
-            to={`/${lang}/services`}
+            to={`/${lang}/services` as string}
             className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-secondary"
           >
             ← {lang === "ar" ? "العودة إلى جميع الخدمات" : "Back to all services"}

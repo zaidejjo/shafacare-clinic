@@ -48,7 +48,7 @@ function NotFoundComponent() {
         </p>
         <div className="mt-6">
           <Link
-            to="/en"
+            to={"/en" as string}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
@@ -183,7 +183,7 @@ function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link to={`/${lang}`} className="flex items-center gap-3">
+        <Link to={`/${lang}` as string} className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-brand ring-2 ring-brand/20">
             <img
               src={logoAsset}
@@ -197,7 +197,7 @@ function SiteHeader() {
         </Link>
         <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
           <Link
-            to={`/${lang}`}
+            to={`/${lang}` as string}
             activeOptions={{ exact: true }}
             activeProps={{ className: "text-brand" }}
             className="text-muted-foreground transition hover:text-foreground"
@@ -205,21 +205,28 @@ function SiteHeader() {
             {t.nav.home}
           </Link>
           <Link
-            to={`/${lang}/services`}
+            to={`/${lang}/services` as string}
             activeProps={{ className: "text-brand" }}
             className="text-muted-foreground transition hover:text-foreground"
           >
             {t.nav.services}
           </Link>
           <Link
-            to={`/${lang}/about`}
+            to={`/${lang}/products` as string}
+            activeProps={{ className: "text-brand" }}
+            className="text-muted-foreground transition hover:text-foreground"
+          >
+            {t.nav.products}
+          </Link>
+          <Link
+            to={`/${lang}/about` as string}
             activeProps={{ className: "text-brand" }}
             className="text-muted-foreground transition hover:text-foreground"
           >
             {t.nav.about}
           </Link>
           <Link
-            to={`/${lang}/contact`}
+            to={`/${lang}/contact` as string}
             activeProps={{ className: "text-brand" }}
             className="text-muted-foreground transition hover:text-foreground"
           >
@@ -230,7 +237,7 @@ function SiteHeader() {
           <LanguageToggle />
           <ThemeToggle />
           <Link
-            to={`/${lang}/contact`}
+            to={`/${lang}/contact` as string}
             className="hidden rounded-full bg-brand px-5 py-2 text-sm font-semibold text-brand-foreground shadow-sm transition hover:opacity-90 md:inline-flex"
           >
             {t.actions.book}
@@ -331,17 +338,17 @@ function SiteFooter() {
           <h4 className="text-sm font-semibold">{t.footer.quickLinks}</h4>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li>
-              <Link to={`/${lang}/about`} className="hover:text-foreground">
+              <Link to={`/${lang}/about` as string} className="hover:text-foreground">
                 {t.nav.about}
               </Link>
             </li>
             <li>
-              <Link to={`/${lang}/services`} className="hover:text-foreground">
+              <Link to={`/${lang}/services` as string} className="hover:text-foreground">
                 {t.nav.services}
               </Link>
             </li>
             <li>
-              <Link to={`/${lang}/contact`} className="hover:text-foreground">
+              <Link to={`/${lang}/contact` as string} className="hover:text-foreground">
                 {t.nav.contact}
               </Link>
             </li>

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Stethoscope,
   Baby,
-  Smile,
+  Sparkles,
   HeartPulse,
   Microscope,
   ShieldCheck,
@@ -15,12 +15,30 @@ export const Route = createFileRoute("/services/")({
   component: ServicesPage,
 });
 
-const icons = [Stethoscope, Baby, Smile, HeartPulse, Microscope, ShieldCheck, Brain, Bone] as const;
-const keys = ["general", "pediatrics", "dental", "cardio", "lab", "wellness", "mental", "physio"] as const;
+const icons = [
+  Stethoscope,
+  Baby,
+  Sparkles,
+  HeartPulse,
+  Microscope,
+  ShieldCheck,
+  Brain,
+  Bone,
+] as const;
+const keys = [
+  "general",
+  "pediatrics",
+  "aesthetics",
+  "cardio",
+  "lab",
+  "wellness",
+  "mental",
+  "physio",
+] as const;
 const slugs = {
   general: "general-medicine",
   pediatrics: "pediatrics",
-  dental: "dental-care",
+  aesthetics: "aesthetics",
   cardio: "cardiology",
   lab: "lab-diagnostics",
   wellness: "wellness-vaccines",
@@ -63,7 +81,10 @@ function ServicesPage() {
           })}
         </div>
         <div className="mx-auto mt-16 max-w-2xl text-center">
-          <Link to="/contact" className="inline-flex rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground hover:opacity-90">
+          <Link
+            to="/contact"
+            className="inline-flex rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground hover:opacity-90"
+          >
             {t.actions.book}
           </Link>
         </div>
