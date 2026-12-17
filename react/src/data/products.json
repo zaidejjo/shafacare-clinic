@@ -1,0 +1,79 @@
+{
+  "categories": [
+    {
+      "key": "skin-boosters",
+      "title": {
+        "en": "Skin Boosters",
+        "ar": "منشطات البشرة"
+      },
+      "description": {
+        "en": "Advanced skin booster treatments for hydration and radiance",
+        "ar": "علاجات متقدمة لمنشطات البشرة للترطيب والإشراق"
+      }
+    },
+    {
+      "key": "treatments",
+      "title": {
+        "en": "Treatments",
+        "ar": "العلاجات"
+      },
+      "description": {
+        "en": "Professional aesthetic treatments",
+        "ar": "العلاجات التجميلية الاحترافية"
+      }
+    }
+  ],
+  "products": [
+    {
+      "slug": "ejal-40",
+      "name": {
+        "en": "Ejal 40",
+        "ar": "إيجل 40"
+      },
+      "category": "skin-boosters",
+      "description": {
+        "en": "Professional skin booster for deep hydration and skin radiance. Ejal 40 stimulates collagen production and improves skin texture.",
+        "ar": "منشط بشرة احترافي للترطيب العميق وإشراق البشرة. يحفز إيجل 40 إنتاج الكولاجين ويحسن نسيج البشرة."
+      },
+      "basePrice": 180,
+      "discountPrice": 150,
+      "discountEnabled": true,
+      "image": "/products/ejal-40.jpg",
+      "featured": true
+    },
+    {
+      "slug": "bio-life",
+      "name": {
+        "en": "BioLife",
+        "ar": "بايو لايف"
+      },
+      "category": "skin-boosters",
+      "description": {
+        "en": "BioLife skin booster treatment for skin rejuvenation and hydration.",
+        "ar": "علاج بايو لايف لتجديد البشرة وترطيبها."
+      },
+      "basePrice": 180,
+      "discountPrice": null,
+      "discountEnabled": false,
+      "image": "/products/bio-life.jpg",
+      "featured": true
+    },
+    {
+      "slug": "hair-therapy-plasma-meso",
+      "name": {
+        "en": "Hair Therapy Plasma & Meso",
+        "ar": "علاج الشعر بلازما وميزوثيرابي"
+      },
+      "category": "treatments",
+      "description": {
+        "en": "Advanced hair therapy with plasma and mesotherapy for hair growth and scalp health.",
+        "ar": "علاج الشعر المتقدم بالبلازما والميزوثيرابي لنمو الشعر وصحة فروة الرأس."
+      },
+      "basePrice": 180,
+      "discountPrice": null,
+      "discountEnabled": false,
+      "image": "/products/hair-therapy.jpg",
+      "featured": false
+    }
+  ]
+}

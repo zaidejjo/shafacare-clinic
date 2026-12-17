@@ -212,6 +212,13 @@ function SiteHeader() {
             {t.nav.services}
           </Link>
           <Link
+            to={`/${lang}/products`}
+            activeProps={{ className: "text-brand" }}
+            className="text-muted-foreground transition hover:text-foreground"
+          >
+            {t.nav.products}
+          </Link>
+          <Link
             to={`/${lang}/about`}
             activeProps={{ className: "text-brand" }}
             className="text-muted-foreground transition hover:text-foreground"
