@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
-import { site } from "@/lib/site-config";
+import { site, FORMSPREE_ENDPOINT } from "@/lib/site-config";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -30,8 +30,7 @@ export const Route = createFileRoute("/contact")({
       },
       {
         name: "twitter:description",
-        content:
-          "Contact Shafa Care Clinic via phone, WhatsApp, email, or our online form.",
+        content: "Contact Shafa Care Clinic via phone, WhatsApp, email, or our online form.",
       },
     ],
     links: [
@@ -43,17 +42,86 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
+function buildWhatsAppMessage(data: {
+  name: string;
+  phone: string;
+  reason: string;
+  message: string;
+}): string {
+  return [
+    "*New appointment request — Shafa Care Clinic*",
+    "",
+    `*Name:* ${data.name}`,
+    `*Phone:* ${data.phone}`,
+    `*Reason:* ${data.reason}`,
+    `*Message:* ${data.message}`,
+  ].join("\n");
+}
+
 function ContactPage() {
   const { t } = useI18n();
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const items: Array<{ icon: typeof Phone; label: string; value: string; href?: string; external?: boolean }> = [
+  const items: Array<{
+    icon: typeof Phone;
+    label: string;
+    value: string;
+    href?: string;
+    external?: boolean;
+  }> = [
     { icon: Phone, label: t.contact.phone, value: site.phoneDisplay, href: `tel:${site.phone}` },
-    { icon: MessageCircle, label: "WhatsApp", value: site.phoneDisplay, href: site.whatsapp, external: true },
-    { icon: MapPin, label: t.contact.address, value: t.contact.addressValue, href: site.mapsUrl, external: true },
+    {
+      icon: MessageCircle,
+      label: "WhatsApp",
+      value: site.phoneDisplay,
+      href: site.whatsapp,
+      external: true,
+    },
+    {
+      icon: MapPin,
+      label: t.contact.address,
+      value: t.contact.addressValue,
+      href: site.mapsUrl,
+      external: true,
+    },
     { icon: Clock, label: t.contact.hours, value: t.contact.hoursValue },
     { icon: Mail, label: t.contact.email, value: site.email, href: `mailto:${site.email}` },
   ];
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+
+    const formData = new FormData(e.currentTarget as HTMLFormElement);
+    const data = {
+      name: (formData.get("name") as string) || "",
+      phone: (formData.get("phone") as string) || "",
+      reason: (formData.get("reason") as string) || "",
+      message: (formData.get("message") as string) || "",
+    };
+
+    // 1. Send to Formspree so the clinic gets an email record
+    if (FORMSPREE_ENDPOINT) {
+      try {
+        await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" },
+        });
+      } catch {
+        // Non-fatal: WhatsApp still opens below
+      }
+    }
+
+    // 2. Open WhatsApp with the pre-filled summary
+    const phoneDigits = site.phone.replace(/\D/g, "");
+    const whatsappUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(buildWhatsAppMessage(data))}`;
+    window.open(whatsappUrl, "_blank", "noopener");
+
+    setSent(true);
+    setSubmitting(false);
+  };
 
   return (
     <>
@@ -62,10 +130,18 @@ function ContactPage() {
           <h1 className="text-4xl font-bold md:text-5xl">{t.contact.title}</h1>
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">{t.contact.subtitle}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a href={`tel:${site.phone}`} className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground shadow-lg shadow-brand/25 hover:opacity-90">
+            <a
+              href={`tel:${site.phone}`}
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground shadow-lg shadow-brand/25 hover:opacity-90"
+            >
               <Phone className="h-4 w-4" /> {t.actions.callNow}
             </a>
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[oklch(0.7_0.17_150)] px-6 py-3 text-sm font-semibold text-white hover:opacity-90">
+            <a
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[oklch(0.7_0.17_150)] px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
+            >
               <MessageCircle className="h-4 w-4" /> {t.actions.whatsapp}
             </a>
           </div>
@@ -81,7 +157,9 @@ function ContactPage() {
                   <item.icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{item.label}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    {item.label}
+                  </p>
                   <p className="mt-1 font-medium">{item.value}</p>
                 </div>
               </div>
@@ -104,14 +182,13 @@ function ContactPage() {
 
         <form
           className="md:col-span-3 rounded-3xl border border-border/60 bg-card p-8"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSent(true);
-          }}
+          onSubmit={handleSubmit}
         >
           {sent ? (
             <div className="py-16 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand text-2xl text-brand-foreground">✓</div>
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand text-2xl text-brand-foreground">
+                ✓
+              </div>
               <h2 className="mt-4 text-xl font-semibold">{t.contact.form.successTitle}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{t.contact.form.success}</p>
             </div>
@@ -119,23 +196,24 @@ function ContactPage() {
             <div className="grid gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label={t.contact.form.name} name="name" required />
-                <Field label={t.contact.form.phone} name="phone" type="tel" />
+                <Field label={t.contact.form.phone} name="phone" type="tel" required />
               </div>
-              <Field label={t.contact.form.email} name="email" type="email" required />
-              <Field label={t.contact.form.reason} name="reason" />
+              <Field label={t.contact.form.reason} name="reason" required />
               <label className="text-sm">
                 <span className="font-medium">{t.contact.form.message}</span>
                 <textarea
                   name="message"
                   rows={4}
                   className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  required
                 />
               </label>
               <button
                 type="submit"
-                className="mt-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground transition hover:opacity-90"
+                disabled={submitting}
+                className="mt-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground transition hover:opacity-90 disabled:opacity-60"
               >
-                {t.contact.form.submit}
+                {submitting ? "Sending…" : t.contact.form.submit}
               </button>
             </div>
           )}
@@ -145,10 +223,23 @@ function ContactPage() {
   );
 }
 
-function Field({ label, name, type = "text", required }: { label: string; name: string; type?: string; required?: boolean }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  required,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+}) {
   return (
     <label className="text-sm">
-      <span className="font-medium">{label}{required && <span className="text-brand"> *</span>}</span>
+      <span className="font-medium">
+        {label}
+        {required && <span className="text-brand"> *</span>}
+      </span>
       <input
         name={name}
         type={type}
