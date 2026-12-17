@@ -6,13 +6,12 @@ export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       {
-        title:
-          "Medical Services — Shafa Care Clinic | General, Pediatric, Aesthetics, Dental & More",
+        title: "Medical Services — Shafa Care Clinic | General, Pediatric, Aesthetics & More",
       },
       {
         name: "description",
         content:
-          "Explore Shafa Care Clinic's full range of medical services in Amman: general medicine, pediatrics, aesthetics, dental care, cardiology, lab diagnostics, wellness, mental health, and physiotherapy.",
+          "Explore Shafa Care Clinic's full range of medical services in Amman: general medicine, pediatrics, aesthetics, cardiology, lab diagnostics, wellness, mental health, and physiotherapy.",
       },
       { name: "robots", content: "index, follow" },
       {
@@ -22,7 +21,7 @@ export const Route = createFileRoute("/services")({
       {
         property: "og:description",
         content:
-          "Full-spectrum family healthcare in Amman: 9 medical specialties under one roof. Book your appointment today.",
+          "Full-spectrum family healthcare in Amman: 8 medical specialties under one roof. Book your appointment today.",
       },
       { property: "og:url", content: `${site.url}/services` },
       {
@@ -31,7 +30,7 @@ export const Route = createFileRoute("/services")({
       },
       {
         name: "twitter:description",
-        content: "Full-spectrum family healthcare in Amman: 9 medical specialties under one roof.",
+        content: "Full-spectrum family healthcare in Amman: 8 medical specialties under one roof.",
       },
     ],
     links: [

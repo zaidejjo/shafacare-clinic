@@ -50,10 +50,6 @@ const en = {
         title: "Aesthetics",
         desc: "Advanced non-surgical aesthetics, skin boosters, and hair therapy for beauty and confidence.",
       },
-      dental: {
-        title: "Dental Care",
-        desc: "Cleanings, cosmetic treatments, and orthodontics in a calming space.",
-      },
       cardio: {
         title: "Cardiology",
         desc: "Heart health screenings, ECGs, and specialist consultations.",
@@ -228,7 +224,6 @@ const ar: Dict = {
         title: "التجميل",
         desc: "التجميل غير الجراحي المتقدم، ومنشطات البشرة، وعلاج الشعر للجمال والثقة.",
       },
-      dental: { title: "طب الأسنان", desc: "تنظيف وتجميل وتقويم في بيئة مريحة." },
       cardio: { title: "أمراض القلب", desc: "فحوصات القلب وتخطيط القلب واستشارات الاختصاصيين." },
       lab: { title: "المختبر والتشخيص", desc: "مختبر داخلي بنتائج سريعة ودقيقة." },
       wellness: { title: "الصحة واللقاحات", desc: "تطعيمات وإرشاد غذائي وخطط وقاية." },

@@ -35,10 +35,10 @@
         "en": "Professional skin booster for deep hydration and skin radiance. Ejal 40 stimulates collagen production and improves skin texture.",
         "ar": "منشط بشرة احترافي للترطيب العميق وإشراق البشرة. يحفز إيجل 40 إنتاج الكولاجين ويحسن نسيج البشرة."
       },
-      "basePrice": 180,
-      "discountPrice": 150,
+      "basePrice": 50,
+      "discountPrice": 30,
       "discountEnabled": true,
-      "image": "/products/ejal-40.jpg",
+      "image": "https://images.pexels.com/photos/6168343/pexels-photo-6168343.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
       "featured": true
     },
     {
@@ -53,9 +53,9 @@
         "ar": "علاج بايو لايف لتجديد البشرة وترطيبها."
       },
       "basePrice": 180,
-      "discountPrice": null,
-      "discountEnabled": false,
-      "image": "/products/bio-life.jpg",
+      "discountPrice": 140,
+      "discountEnabled": true,
+      "image": "https://images.pexels.com/photos/8076225/pexels-photo-8076225.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
       "featured": true
     },
     {
@@ -69,10 +69,27 @@
         "en": "Advanced hair therapy with plasma and mesotherapy for hair growth and scalp health.",
         "ar": "علاج الشعر المتقدم بالبلازما والميزوثيرابي لنمو الشعر وصحة فروة الرأس."
       },
-      "basePrice": 180,
-      "discountPrice": null,
-      "discountEnabled": false,
-      "image": "/products/hair-therapy.jpg",
+      "basePrice": 100,
+      "discountPrice": 70,
+      "discountEnabled": true,
+      "image": "https://images.pexels.com/photos/28994388/pexels-photo-28994388.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      "featured": false
+    },
+    {
+      "slug": "dermapen",
+      "name": {
+        "en": "Dermapen",
+        "ar": "Dermapen"
+      },
+      "category": "treatments",
+      "description": {
+        "en": "Natural skin renewal for a more radiant complexion.",
+        "ar": "تجديد طبيعي للبشرة اكثر نضارة."
+      },
+      "basePrice": 60,
+      "discountPrice": 40,
+      "discountEnabled": true,
+      "image": "https://images.pexels.com/photos/12556701/pexels-photo-12556701.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
       "featured": false
     }
   ]

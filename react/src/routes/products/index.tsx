@@ -67,7 +67,7 @@ function ProductsPage() {
             if (categoryProducts.length === 0) return null;
             return (
               <div key={category.key} className="mb-16">
-                <h2 className="text-2xl font-bold mb-6">{category.title.en}</h2>
+                <h2 className="text-2xl font-bold mb-6 text-center">{category.title.en}</h2>
                 <p className="mb-8 text-muted-foreground">{category.description.en}</p>
                 <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-4">
                   {categoryProducts.map((product) => {
@@ -75,7 +75,7 @@ function ProductsPage() {
                     return (
                       <Link
                         key={product.slug}
-                        to={`/products/${product.slug}`}
+                        to={`/products/${product.slug}` as string}
                         className="group rounded-2xl border border-border/60 bg-card p-6 transition hover:shadow-md"
                       >
                         <div className="h-48 w-full rounded-xl bg-brand-soft/50 mb-4 flex items-center justify-center overflow-hidden">

@@ -25,7 +25,6 @@ import { Route as ServicesMentalHealthRouteImport } from './routes/services/ment
 import { Route as ServicesLabDiagnosticsRouteImport } from './routes/services/lab-diagnostics'
 import { Route as ServicesHairTherapyRouteImport } from './routes/services/hair-therapy'
 import { Route as ServicesGeneralMedicineRouteImport } from './routes/services/general-medicine'
-import { Route as ServicesDentalCareRouteImport } from './routes/services/dental-care'
 import { Route as ServicesCardiologyRouteImport } from './routes/services/cardiology'
 import { Route as ServicesAestheticsRouteImport } from './routes/services/aesthetics'
 import { Route as ProductsChar91slugChar93RouteImport } from './routes/products/[slug]'
@@ -42,7 +41,6 @@ import { Route as LangServicesMentalHealthRouteImport } from './routes/$lang/ser
 import { Route as LangServicesLabDiagnosticsRouteImport } from './routes/$lang/services/lab-diagnostics'
 import { Route as LangServicesHairTherapyRouteImport } from './routes/$lang/services/hair-therapy'
 import { Route as LangServicesGeneralMedicineRouteImport } from './routes/$lang/services/general-medicine'
-import { Route as LangServicesDentalCareRouteImport } from './routes/$lang/services/dental-care'
 import { Route as LangServicesCardiologyRouteImport } from './routes/$lang/services/cardiology'
 import { Route as LangServicesAestheticsRouteImport } from './routes/$lang/services/aesthetics'
 import { Route as LangProductsChar91slugChar93RouteImport } from './routes/$lang/products/[slug]'
@@ -126,11 +124,6 @@ const ServicesHairTherapyRoute = ServicesHairTherapyRouteImport.update({
 const ServicesGeneralMedicineRoute = ServicesGeneralMedicineRouteImport.update({
   id: '/general-medicine',
   path: '/general-medicine',
-  getParentRoute: () => ServicesRoute,
-} as any)
-const ServicesDentalCareRoute = ServicesDentalCareRouteImport.update({
-  id: '/dental-care',
-  path: '/dental-care',
   getParentRoute: () => ServicesRoute,
 } as any)
 const ServicesCardiologyRoute = ServicesCardiologyRouteImport.update({
@@ -219,11 +212,6 @@ const LangServicesGeneralMedicineRoute =
     path: '/general-medicine',
     getParentRoute: () => LangServicesRoute,
   } as any)
-const LangServicesDentalCareRoute = LangServicesDentalCareRouteImport.update({
-  id: '/dental-care',
-  path: '/dental-care',
-  getParentRoute: () => LangServicesRoute,
-} as any)
 const LangServicesCardiologyRoute = LangServicesCardiologyRouteImport.update({
   id: '/cardiology',
   path: '/cardiology',
@@ -255,7 +243,6 @@ export interface FileRoutesByFullPath {
   '/products/slug': typeof ProductsChar91slugChar93Route
   '/services/aesthetics': typeof ServicesAestheticsRoute
   '/services/cardiology': typeof ServicesCardiologyRoute
-  '/services/dental-care': typeof ServicesDentalCareRoute
   '/services/general-medicine': typeof ServicesGeneralMedicineRoute
   '/services/hair-therapy': typeof ServicesHairTherapyRoute
   '/services/lab-diagnostics': typeof ServicesLabDiagnosticsRoute
@@ -269,7 +256,6 @@ export interface FileRoutesByFullPath {
   '/$lang/products/slug': typeof LangProductsChar91slugChar93Route
   '/$lang/services/aesthetics': typeof LangServicesAestheticsRoute
   '/$lang/services/cardiology': typeof LangServicesCardiologyRoute
-  '/$lang/services/dental-care': typeof LangServicesDentalCareRoute
   '/$lang/services/general-medicine': typeof LangServicesGeneralMedicineRoute
   '/$lang/services/hair-therapy': typeof LangServicesHairTherapyRoute
   '/$lang/services/lab-diagnostics': typeof LangServicesLabDiagnosticsRoute
@@ -290,7 +276,6 @@ export interface FileRoutesByTo {
   '/products/slug': typeof ProductsChar91slugChar93Route
   '/services/aesthetics': typeof ServicesAestheticsRoute
   '/services/cardiology': typeof ServicesCardiologyRoute
-  '/services/dental-care': typeof ServicesDentalCareRoute
   '/services/general-medicine': typeof ServicesGeneralMedicineRoute
   '/services/hair-therapy': typeof ServicesHairTherapyRoute
   '/services/lab-diagnostics': typeof ServicesLabDiagnosticsRoute
@@ -304,7 +289,6 @@ export interface FileRoutesByTo {
   '/$lang/products/slug': typeof LangProductsChar91slugChar93Route
   '/$lang/services/aesthetics': typeof LangServicesAestheticsRoute
   '/$lang/services/cardiology': typeof LangServicesCardiologyRoute
-  '/$lang/services/dental-care': typeof LangServicesDentalCareRoute
   '/$lang/services/general-medicine': typeof LangServicesGeneralMedicineRoute
   '/$lang/services/hair-therapy': typeof LangServicesHairTherapyRoute
   '/$lang/services/lab-diagnostics': typeof LangServicesLabDiagnosticsRoute
@@ -330,7 +314,6 @@ export interface FileRoutesById {
   '/products/slug': typeof ProductsChar91slugChar93Route
   '/services/aesthetics': typeof ServicesAestheticsRoute
   '/services/cardiology': typeof ServicesCardiologyRoute
-  '/services/dental-care': typeof ServicesDentalCareRoute
   '/services/general-medicine': typeof ServicesGeneralMedicineRoute
   '/services/hair-therapy': typeof ServicesHairTherapyRoute
   '/services/lab-diagnostics': typeof ServicesLabDiagnosticsRoute
@@ -344,7 +327,6 @@ export interface FileRoutesById {
   '/$lang/products/slug': typeof LangProductsChar91slugChar93Route
   '/$lang/services/aesthetics': typeof LangServicesAestheticsRoute
   '/$lang/services/cardiology': typeof LangServicesCardiologyRoute
-  '/$lang/services/dental-care': typeof LangServicesDentalCareRoute
   '/$lang/services/general-medicine': typeof LangServicesGeneralMedicineRoute
   '/$lang/services/hair-therapy': typeof LangServicesHairTherapyRoute
   '/$lang/services/lab-diagnostics': typeof LangServicesLabDiagnosticsRoute
@@ -371,7 +353,6 @@ export interface FileRouteTypes {
     | '/products/slug'
     | '/services/aesthetics'
     | '/services/cardiology'
-    | '/services/dental-care'
     | '/services/general-medicine'
     | '/services/hair-therapy'
     | '/services/lab-diagnostics'
@@ -385,7 +366,6 @@ export interface FileRouteTypes {
     | '/$lang/products/slug'
     | '/$lang/services/aesthetics'
     | '/$lang/services/cardiology'
-    | '/$lang/services/dental-care'
     | '/$lang/services/general-medicine'
     | '/$lang/services/hair-therapy'
     | '/$lang/services/lab-diagnostics'
@@ -406,7 +386,6 @@ export interface FileRouteTypes {
     | '/products/slug'
     | '/services/aesthetics'
     | '/services/cardiology'
-    | '/services/dental-care'
     | '/services/general-medicine'
     | '/services/hair-therapy'
     | '/services/lab-diagnostics'
@@ -420,7 +399,6 @@ export interface FileRouteTypes {
     | '/$lang/products/slug'
     | '/$lang/services/aesthetics'
     | '/$lang/services/cardiology'
-    | '/$lang/services/dental-care'
     | '/$lang/services/general-medicine'
     | '/$lang/services/hair-therapy'
     | '/$lang/services/lab-diagnostics'
@@ -445,7 +423,6 @@ export interface FileRouteTypes {
     | '/products/slug'
     | '/services/aesthetics'
     | '/services/cardiology'
-    | '/services/dental-care'
     | '/services/general-medicine'
     | '/services/hair-therapy'
     | '/services/lab-diagnostics'
@@ -459,7 +436,6 @@ export interface FileRouteTypes {
     | '/$lang/products/slug'
     | '/$lang/services/aesthetics'
     | '/$lang/services/cardiology'
-    | '/$lang/services/dental-care'
     | '/$lang/services/general-medicine'
     | '/$lang/services/hair-therapy'
     | '/$lang/services/lab-diagnostics'
@@ -599,13 +575,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesGeneralMedicineRouteImport
       parentRoute: typeof ServicesRoute
     }
-    '/services/dental-care': {
-      id: '/services/dental-care'
-      path: '/dental-care'
-      fullPath: '/services/dental-care'
-      preLoaderRoute: typeof ServicesDentalCareRouteImport
-      parentRoute: typeof ServicesRoute
-    }
     '/services/cardiology': {
       id: '/services/cardiology'
       path: '/cardiology'
@@ -718,13 +687,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangServicesGeneralMedicineRouteImport
       parentRoute: typeof LangServicesRoute
     }
-    '/$lang/services/dental-care': {
-      id: '/$lang/services/dental-care'
-      path: '/dental-care'
-      fullPath: '/$lang/services/dental-care'
-      preLoaderRoute: typeof LangServicesDentalCareRouteImport
-      parentRoute: typeof LangServicesRoute
-    }
     '/$lang/services/cardiology': {
       id: '/$lang/services/cardiology'
       path: '/cardiology'
@@ -766,7 +728,6 @@ const ProductsRouteWithChildren = ProductsRoute._addFileChildren(
 interface ServicesRouteChildren {
   ServicesAestheticsRoute: typeof ServicesAestheticsRoute
   ServicesCardiologyRoute: typeof ServicesCardiologyRoute
-  ServicesDentalCareRoute: typeof ServicesDentalCareRoute
   ServicesGeneralMedicineRoute: typeof ServicesGeneralMedicineRoute
   ServicesHairTherapyRoute: typeof ServicesHairTherapyRoute
   ServicesLabDiagnosticsRoute: typeof ServicesLabDiagnosticsRoute
@@ -780,7 +741,6 @@ interface ServicesRouteChildren {
 const ServicesRouteChildren: ServicesRouteChildren = {
   ServicesAestheticsRoute: ServicesAestheticsRoute,
   ServicesCardiologyRoute: ServicesCardiologyRoute,
-  ServicesDentalCareRoute: ServicesDentalCareRoute,
   ServicesGeneralMedicineRoute: ServicesGeneralMedicineRoute,
   ServicesHairTherapyRoute: ServicesHairTherapyRoute,
   ServicesLabDiagnosticsRoute: ServicesLabDiagnosticsRoute,
@@ -812,7 +772,6 @@ const LangProductsRouteWithChildren = LangProductsRoute._addFileChildren(
 interface LangServicesRouteChildren {
   LangServicesAestheticsRoute: typeof LangServicesAestheticsRoute
   LangServicesCardiologyRoute: typeof LangServicesCardiologyRoute
-  LangServicesDentalCareRoute: typeof LangServicesDentalCareRoute
   LangServicesGeneralMedicineRoute: typeof LangServicesGeneralMedicineRoute
   LangServicesHairTherapyRoute: typeof LangServicesHairTherapyRoute
   LangServicesLabDiagnosticsRoute: typeof LangServicesLabDiagnosticsRoute
@@ -826,7 +785,6 @@ interface LangServicesRouteChildren {
 const LangServicesRouteChildren: LangServicesRouteChildren = {
   LangServicesAestheticsRoute: LangServicesAestheticsRoute,
   LangServicesCardiologyRoute: LangServicesCardiologyRoute,
-  LangServicesDentalCareRoute: LangServicesDentalCareRoute,
   LangServicesGeneralMedicineRoute: LangServicesGeneralMedicineRoute,
   LangServicesHairTherapyRoute: LangServicesHairTherapyRoute,
   LangServicesLabDiagnosticsRoute: LangServicesLabDiagnosticsRoute,

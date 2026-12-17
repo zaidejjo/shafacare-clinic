@@ -121,7 +121,7 @@ function ServicePage() {
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
         <Link
-          to={`/${lang}/contact`}
+          to={`/${lang}/contact` as string}
           className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground hover:opacity-90"
         >
           <Phone className="h-4 w-4" /> {t.actions.book}
@@ -135,7 +135,7 @@ function ServicePage() {
           <MessageCircle className="h-4 w-4" /> {t.actions.whatsapp}
         </a>
         <Link
-          to={`/${lang}/services`}
+          to={`/${lang}/services` as string}
           className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-secondary"
         >
           ← {lang === "ar" ? "العودة إلى جميع الخدمات" : "Back to all services"}

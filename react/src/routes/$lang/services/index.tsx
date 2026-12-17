@@ -19,15 +19,15 @@ export const Route = createFileRoute("/$lang/services/")({
       {
         title:
           params.lang === "ar"
-            ? "الخدمات الطبية — عيادة شفا | طب عام، أطفال، تجميل، أسنان والمزيد"
-            : "Medical Services — Shafa Care Clinic | General, Pediatric, Aesthetics, Dental & More",
+            ? "الخدمات الطبية — عيادة شفا | طب عام، أطفال، تجميل والمزيد"
+            : "Medical Services — Shafa Care Clinic | General, Pediatric, Aesthetics & More",
       },
       {
         name: "description",
         content:
           params.lang === "ar"
-            ? "تصفّح خدمات عيادة شفا الطبية الشاملة في عمّان: طب عام، أطفال، تجميل، أسنان، قلب، مختبر، صحة وقائية، صحة نفسية، وعلاج طبيعي."
-            : "Explore Shafa Care Clinic's full range of medical services in Amman: general medicine, pediatrics, aesthetics, dental care, cardiology, lab diagnostics, wellness, mental health, and physiotherapy.",
+            ? "تصفّح خدمات عيادة شفا الطبية الشاملة في عمّان: طب عام، أطفال، تجميل، قلب، مختبر، صحة وقائية، صحة نفسية، وعلاج طبيعي."
+            : "Explore Shafa Care Clinic's full range of medical services in Amman: general medicine, pediatrics, aesthetics, cardiology, lab diagnostics, wellness, mental health, and physiotherapy.",
       },
       { name: "robots", content: "index, follow" },
       {
@@ -41,8 +41,8 @@ export const Route = createFileRoute("/$lang/services/")({
         property: "og:description",
         content:
           params.lang === "ar"
-            ? "رعاية صحية متكاملة في عمّان: 9 تخصصات طبية تحت سقف واحد. احجز موعدك اليوم."
-            : "Full-spectrum family healthcare in Amman: 9 medical specialties under one roof. Book your appointment today.",
+            ? "رعاية صحية متكاملة في عمّان: 8 تخصصات طبية تحت سقف واحد. احجز موعدك اليوم."
+            : "Full-spectrum family healthcare in Amman: 8 medical specialties under one roof. Book your appointment today.",
       },
       { property: "og:url", content: `${site.url}/${params.lang}/services` },
       {
@@ -56,8 +56,8 @@ export const Route = createFileRoute("/$lang/services/")({
         name: "twitter:description",
         content:
           params.lang === "ar"
-            ? "9 تخصصات طبية في عمّان"
-            : "Full-spectrum family healthcare in Amman: 9 medical specialties under one roof.",
+            ? "8 تخصصات طبية في عمّان"
+            : "Full-spectrum family healthcare in Amman: 8 medical specialties under one roof.",
       },
     ],
     links: [
@@ -79,13 +79,11 @@ const icons = [
   Microscope,
   ShieldCheck,
   Brain,
-  Bone,
 ] as const;
 const keys = [
   "general",
   "pediatrics",
   "aesthetics",
-  "dental",
   "cardio",
   "lab",
   "wellness",
@@ -96,7 +94,6 @@ const slugs = {
   general: "general-medicine",
   pediatrics: "pediatrics",
   aesthetics: "aesthetics",
-  dental: "dental-care",
   cardio: "cardiology",
   lab: "lab-diagnostics",
   wellness: "wellness-vaccines",
@@ -125,7 +122,7 @@ function ServicesPage() {
             return (
               <Link
                 key={key}
-                to={`/${lang}/services/${slugs[key]}`}
+                to={`/${lang}/services/${slugs[key]}` as string}
                 className="rounded-2xl border border-border/60 bg-card p-6 transition hover:shadow-md"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
@@ -139,7 +136,7 @@ function ServicesPage() {
         </div>
         <div className="mx-auto mt-16 max-w-2xl text-center">
           <Link
-            to={`/${lang}/contact`}
+            to={`/${lang}/contact` as string}
             className="inline-flex rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground hover:opacity-90"
           >
             {t.actions.book}

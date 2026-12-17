@@ -75,7 +75,7 @@ function ProductPage() {
             : "The product you're looking for doesn't exist."}
         </p>
         <Link
-          to={`/${lang}/products`}
+          to={`/${lang}/products` as string}
           className="mt-8 inline-flex rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground hover:opacity-90"
         >
           {lang === "ar" ? "تصفح جميع المنتجات" : "Browse all products"}
@@ -115,7 +115,7 @@ function ProductPage() {
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
-                  to={`/${lang}/contact`}
+                  to={`/${lang}/contact` as string}
                   className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground hover:opacity-90"
                 >
                   {t.actions.book}
@@ -129,7 +129,7 @@ function ProductPage() {
                   WhatsApp
                 </a>
                 <Link
-                  to={`/${lang}/products`}
+                  to={`/${lang}/products` as string}
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-secondary"
                 >
                   ← {lang === "ar" ? "العودة إلى المنتجات" : "Back to products"}
