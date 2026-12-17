@@ -1,7 +1,7 @@
 # Shafa Care Clinic 
 
 ## About
-Shafa Care Clinic is a modern, family-focused medical clinic based in **Amman, Jordan**. Founded and led by **Dr. Firas Ajo**, the clinic delivers compassionate, patient-centered healthcare with a full spectrum of services under one roof.
+Shafa Care Clinic is a modern, family-focused medical clinic based in **Amman, Jordan**. Founded and led by **Dr. Firas Ali**, the clinic delivers compassionate, patient-centered healthcare with a full spectrum of services under one roof.
 
 ## Core Pages
 - **Home** — `/` — Landing page with hero, services overview, doctor team, patient testimonials, FAQ, and call-to-action.
@@ -28,10 +28,8 @@ Shafa Care Clinic is a modern, family-focused medical clinic based in **Amman, J
 8. **Physiotherapy** — Rehabilitation and mobility programs.
 
 ## Medical Team
-- **Dr. Firas Ajo** — Founder & Medical Director
-- **Dr. Layla Mansour** — Pediatrics
-- **Dr. Omar Haddad** — Cardiology
-- **Dr. Rana Al-Salem** — Dental Care
+- **Dr. Firas Ali** — General Medicine and Pediatrics
+- **Dr. Sura AL-Hasi** — Aesthetic Medicine
 
 ## Contact Information
 - **Phone:** +962 7 8212 4190
@@ -40,15 +38,15 @@ Shafa Care Clinic is a modern, family-focused medical clinic based in **Amman, J
 - **Instagram:** @shafacareclinic
 - **Address:** Amman, Jordan
 - **Working Hours:**
-  - Mon–Fri: 8:00 – 20:00
-  - Saturday: 9:00 – 16:00
-  - Sunday: Closed
+  - Sun–Thu: 8:00 – 12:00
+  - Friday: Closed
+  - Saturday: 8:00 – 12:00
 
 ## Languages
 The website is available in English (en) and Arabic (ar), with full RTL support for Arabic.
 
 ## Key Differentiators
-- 15+ years of care, 30k+ patients served, 4.9★ patient rating.
+- 7+ years of care, 10k+ patients served, 4.8★ patient rating.
 - Same-week appointments and walk-ins welcome.
 - Works with most major insurance providers.
 - Kid-friendly pediatric environment.
@@ -58,7 +56,7 @@ The website is available in English (en) and Arabic (ar), with full RTL support 
 - Hosted on Cloudflare Pages at https://shafacare-clinic.pages.dev.
 
 ## SEO & Structured Data
-- JSON-LD MedicalBusiness + LocalBusiness schema on the homepage with aggregate rating (4.9★, 30k+ reviews), all 8 services, and 4 practitioner profiles.
+- JSON-LD MedicalBusiness + LocalBusiness schema on the homepage, all 8 services, and 2 practitioner profiles.
 - Static XML sitemap at `/sitemap.xml` covering all 12 pages.
 - Dynamic server-rendered sitemap at the same path.
 - `robots.txt` allows all crawlers and points to the sitemap.

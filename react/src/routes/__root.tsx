@@ -350,9 +350,9 @@ function SiteFooter() {
         <div>
           <h4 className="text-sm font-semibold">{t.footer.hours}</h4>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li>{t.footer.monFri}</li>
+            <li>{t.footer.sunThu}</li>
+            <li>{t.footer.fri}</li>
             <li>{t.footer.sat}</li>
-            <li>{t.footer.sun}</li>
           </ul>
         </div>
         <div>

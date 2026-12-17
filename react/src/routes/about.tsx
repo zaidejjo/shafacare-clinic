@@ -10,7 +10,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Learn about Shafa Care Clinic in Amman, Jordan — our mission, values of compassion and excellence, and the expert medical team led by Dr. Firas Ajo.",
+          "Learn about Shafa Care Clinic in Amman, Jordan — our mission, values of compassion and excellence, and the expert medical team led by Dr. Firas Ali.",
       },
       { name: "robots", content: "index, follow" },
       {
@@ -20,14 +20,14 @@ export const Route = createFileRoute("/about")({
       {
         property: "og:description",
         content:
-          "Shafa Care Clinic in Amman: compassionate care led by Dr. Firas Ajo. Discover our mission and values.",
+          "Shafa Care Clinic in Amman: compassionate care led by Dr. Firas Ali. Discover our mission and values.",
       },
       { property: "og:url", content: `${site.url}/about` },
       { name: "twitter:title", content: "About Shafa Care Clinic — Our Mission, Values & Team" },
       {
         name: "twitter:description",
         content:
-          "Shafa Care Clinic in Amman: compassionate care led by Dr. Firas Ajo. Discover our mission and values.",
+          "Shafa Care Clinic in Amman: compassionate care led by Dr. Firas Ali. Discover our mission and values.",
       },
     ],
     links: [
@@ -39,7 +39,12 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const valueIcons = { compassion: HeartHandshake, excellence: Award, community: Users, innovation: Sparkles } as const;
+const valueIcons = {
+  compassion: HeartHandshake,
+  excellence: Award,
+  community: Users,
+  innovation: Sparkles,
+} as const;
 
 function AboutPage() {
   const { t } = useI18n();
